@@ -62,7 +62,34 @@ finite observations. The [convergence analysis](CERTIFICATE.md#why-the-bounds-co
 concerns the mathematical schedule for all higher levels. Runs at level
 3 and above remain outside this local replay.
 
-## Failure check
+## Earlier failure check
 
 All three entry points rejected `python -O` with exit status 1 and
 the diagnostic `Run with Python assertions enabled.`
+
+## Uniqueness and tighter value enclosure
+
+The updated package was replayed in a standalone directory with Python
+3.14.10 and NumPy 2.5.5. The geometry, independent fixed-witness verifier and
+level-2 global checker reproduced the earlier results above. The new
+entry points ran with assertions enabled and Python warnings treated as
+errors, using one OpenBLAS thread.
+
+- `python -W error -B verify_exclusion.py` evaluated 149, 93, 89 and 32
+  boxes at its four stages. Its 140 terminal boxes cover the low-$z$
+  interval and certify $P_{1/4}\leq0.910521129$. The exact rational witness
+  $r=116407/500000$ gives $P_{1/4}\geq0.910532460$.
+- `python -W error -B verify_cap.py --cap-value` certified
+  $dP_{1/4}/dz\geq0.149663825$ on the terminal physical interval. It used
+  eight parameter boxes, Fourier degree 28 and 256 angular panels per axis
+  for the derivative check. It used Fourier degree 28 and 2048 panels
+  per axis for the cap value enclosure $[0.910579527,0.910619112]$.
+- Holding the other derivative settings fixed,
+  `verify_cap.py --grid 192`, `verify_cap.py --order 24` and
+  `verify_cap.py --boxes 4` certified lower derivative bounds
+  0.147979538, 0.149463624 and 0.148505934, respectively.
+- Both new entry points rejected `python -O`, and a deliberately unsuitable
+  threshold setting `verify_cap.py --low 79/100 --grid 192` returned exit
+  status 1 when the threshold bracket failed.
+
+The [raw output](check_output.txt) includes the staged replays.

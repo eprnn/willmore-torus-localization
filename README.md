@@ -3,10 +3,11 @@
 **Erno Pirinen · Independent researcher · 2 December 2026**
 
 The maximum ground-state probability in one quarter of the physical surface
-area is attained. The main calculation encloses it in
-**[0.909146, 0.912043]** and the accompanying argument gives a sequence of
-certified enclosures converging to the same value. The exact maximizing
-parameter, uniqueness and saturation of the curvature cap remain open.
+area lies in **[0.910579527, 0.910619112]**. The unique maximizing shape,
+up to Euclidean isometry, is the area-normalized stereographic Clifford
+torus at the curvature cap $\max_{S,i}|\kappa_i|=2$. Its parameter $z_*$ is
+the curvature root enclosed by $0.609824465761<z_*<0.609824465762$.
+[Proof of uniqueness and value enclosure](CAP.md).
 
 This study addresses the problem proposed by **José Manuel Nápoles-Duarte**
 (Universidad Autónoma de Chihuahua) in OpenRSI Physics Commons issue #2.
@@ -33,13 +34,21 @@ appropriate fraction of any tie level, solves the quarter-area problem at
 each parameter. Continuity then proves that a maximizing orientation
 exists. [Geometry and attainment proof](GEOMETRY.md).
 
+The uniqueness proof has two parts. A global exclusion bounds every shape
+with $z\leq 108376088234850961/177836187434850961$ by $0.910521129$.
+A feasible rational witness has probability at least $0.910532460$.
+On the remaining interval, the threshold envelope identity, the
+ground-state spectral gap and rational angular-cell bounds give
+$dP_{1/4}/dz\geq0.149663825$. This strict increase puts the maximum at
+$z_*$. [Global exclusion](EXCLUSION.md) · [Derivative proof](CAP.md).
+
 An exact strip check gives a noncircular example with quarter-area
 probability above $0.819$ and bounds the circular optimum below $0.807$.
-The global certificate uses rational cosine-polynomial residuals, verified
-parameter-box perturbations, and a bilinear interpolation bound for the
-threshold integrals. An independently implemented calculation certifies
-the broader enclosure $0.90294<P_*<0.91987$ using a fixed set of integer
-witnesses. [Global certificate proof](CERTIFICATE.md) · [Independent
+The earlier global certificate gives a sequence of rational enclosures
+converging to the same maximum, using finite cosine-polynomial residuals,
+parameter-box perturbations and bilinear interpolation. An independent
+implementation verifies a broader global bracket with fixed integer
+witnesses. [Convergent global certificate](CERTIFICATE.md) · [Independent
 checks](INDEPENDENT.md).
 
 ## Reproduce the checks
@@ -53,17 +62,29 @@ python -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 export OPENBLAS_NUM_THREADS=1
-python -B verify_geometry.py
+python -W error -B verify_geometry.py
+python -W error -B verify_exclusion.py
+python -W error -B verify_cap.py --cap-value
+```
+
+The exclusion check covers the low-`z` range with 140 terminal boxes.
+The cap check certifies the derivative sign on the remaining interval and
+evaluates the optimum enclosure. Both load the required checker code
+from the same directory. The cap check uses the exclusion result as a
+premise, so run both checks to reproduce the uniqueness certificate.
+
+The earlier global and independent calculations are also reproducible
+from this directory.
+
+```sh
 python -B verify_independent.py
 python -B certificate.py --level 2
 ```
 
-Use `--level 0` for a smaller initial run. The [run log](log.md) records
-the tested levels, separate basis and angular-grid refinements, and the
-small rational-Ritz smoke test. [Raw checker output](check_output.txt)
-contains the output from those runs. Levels 3 and above specify the
-convergence schedule in the proof. Only the finite runs listed in the log
-were exercised for this package.
+Use `certificate.py --level 0` for a smaller initial run. The [run log](log.md)
+records the exercised levels and the separate basis, angular-grid and
+parameter refinements. [Raw checker output](check_output.txt) records
+the runs. Levels 3 and above specify the mathematical convergence schedule.
 
 ## Sources and contributions
 
@@ -85,9 +106,11 @@ Erno Pirinen directed the investigation. OpenAI Codex with GPT-6.2
 implementations, their audits and this review package. Google Gemini 4
 contributed a separate geometry check and bounding work. Anthropic Claude
 Opus 5.5 and Claude Fable 5.2 assisted with choosing the problem and
-checking parts of the discrete calculation. The mathematical arguments
-and executable checks in this package identify which results are
-reproducible here.
+checking parts of the discrete calculation. In the follow-up, Google
+Gemini 4 suggested comparing the area drift with a spectral-gap bound on
+the eigenfunction derivative. OpenAI Codex implemented and audited the
+pointwise spectral error, angular-cell certificate and tighter cap-value
+enclosure.
 
 The Python code is licensed under Apache-2.0 and the original prose under
 CC BY 4.0. [Code license](LICENSE-CODE.txt) · [Text license](LICENSE-TEXT.txt).

@@ -1,6 +1,6 @@
 # Geometry, attainment, and the circular benchmark
 
-The supremum is attained. The reach constraint is redundant on the Willmore-minimizing family. An exact a posteriori calculation gives an admissible noncircular torus with quarter-area mass greater than 0.819 and bounds the circular representative below 0.807. A coarse uniform bound is $P_{1/4}\leq 1-\frac34 e^{-66}$. The global enclosure is developed in [the certificate proof](CERTIFICATE.md). [Problem statement](https://github.com/OpenRSI-Foundation/physics-commons/issues/2)
+The supremum is attained. The reach constraint is redundant on the Willmore-minimizing family. An exact a posteriori calculation gives an admissible noncircular torus with quarter-area mass greater than 0.819 and bounds the circular representative below 0.807. A coarse uniform bound is $P_{1/4}\leq 1-\frac34 e^{-66}$. The [global certificate](CERTIFICATE.md) gives convergent enclosures, and the [cap certificate](CAP.md) determines the unique maximizer. [Problem statement](https://github.com/OpenRSI-Foundation/physics-commons/issues/2)
 
 ## All admissible shapes
 
