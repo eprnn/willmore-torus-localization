@@ -11,8 +11,9 @@ the curvature root enclosed by $0.609824465761<z_*<0.609824465762$.
 
 This study addresses the problem proposed by **José Manuel Nápoles-Duarte**
 (Universidad Autónoma de Chihuahua) in OpenRSI Physics Commons issue #2.
-The issue is a proposal awaiting review. Its number identifies the GitHub
-issue. [Original problem proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/2).
+Commons accepted the problem as PC-836 on 3 December 2026. The maintainer
+wrote, “We will review Erno Pirinen's answer as a solution”.
+[Filed certificate](https://github.com/OpenRSI-Foundation/physics-commons/issues/2#issuecomment-7344785386) · [Intake: to be reviewed as a solution](https://github.com/OpenRSI-Foundation/physics-commons/issues/2#issuecomment-7385101660) · [Problem acceptance](https://github.com/OpenRSI-Foundation/physics-commons/issues/2#issuecomment-7393094935).
 
 ## What the proof covers
 
